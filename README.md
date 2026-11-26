@@ -199,3 +199,4 @@ CFFK 的持续演进离不开 [EdgeKey](https://github.com/34892002/edgeKey) 的
 - Telegram 频道：https://t.me/edgeKeyGroup
 <!-- Cloudflare Workers 重新部署触发提交 2026-11-27 -->
 <!-- 部署命令已调整为跳过已完成的数据库迁移，再次触发构建 2026-11-27 -->
+<!-- 修正 wrangler 调用方式后再次触发构建 2026-11-27 -->
