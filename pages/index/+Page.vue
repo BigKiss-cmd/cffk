@@ -59,7 +59,7 @@
         <article v-for="product in visibleProducts" :key="product.id" class="group overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-lg">
           <a :href="`/product/${product.slug}`" class="block">
             <div class="relative aspect-4/3 overflow-hidden bg-muted">
-              <img :src="product.coverImage || defaultProductImage" :alt="productName(product)" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img :src="product.coverImage || defaultProductImage" :alt="productName(product)" class="size-full object-contain" />
               <Badge variant="secondary" class="absolute left-2 top-2 bg-background/90 text-xs backdrop-blur">{{ productCategoryName(product) || messages.storefront.products }}</Badge>
             </div>
             <div class="flex min-h-28 flex-col p-3">
