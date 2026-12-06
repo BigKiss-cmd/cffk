@@ -3,8 +3,8 @@
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur">
       <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <a href="/" class="flex min-w-0 items-center gap-2 font-semibold">
-          <img :src="brandLogoUrl" :alt="`${site.name} Logo`" class="size-9 shrink-0 rounded-md object-contain" />
-          <span class="truncate">{{ site.name }}</span>
+          <img :src="brandLogoUrl" :alt="`${site.name} Logo`" :class="site.logo ? 'h-10 w-auto max-w-44 shrink-0 rounded-md object-contain' : 'size-9 shrink-0 rounded-md object-contain'" />
+          <span v-if="!site.logo" class="truncate">{{ site.name }}</span>
         </a>
         <div class="flex shrink-0 items-center gap-2">
           <PublicNav />

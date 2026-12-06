@@ -1,7 +1,7 @@
 <template>
   <a href="/" class="flex min-w-0 items-center gap-2 font-semibold" :aria-label="messages.nav.home">
-    <img :src="brandLogoUrl" :alt="`${siteName} Logo`" class="size-9 shrink-0 rounded-md object-contain" />
-    <span class="truncate">{{ siteName }}</span>
+    <img :src="brandLogoUrl" :alt="`${siteName} Logo`" :class="hasCustomLogo ? 'h-10 w-auto max-w-44 shrink-0 rounded-md object-contain' : 'size-9 shrink-0 rounded-md object-contain'" />
+    <span v-if="!hasCustomLogo" class="truncate">{{ siteName }}</span>
   </a>
 </template>
 
@@ -18,5 +18,6 @@ type PageContext = ReturnType<typeof usePageContext> & { site?: Site | null };
 const pageContext = usePageContext() as PageContext;
 const { messages } = useStorefrontPreferences();
 const siteName = computed(() => pageContext.site?.name?.trim() || "CFFK-Shop");
+const hasCustomLogo = computed(() => Boolean(pageContext.site?.logo));
 const brandLogoUrl = computed(() => pageContext.site?.logo || logoUrl);
 </script>
