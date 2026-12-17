@@ -14,9 +14,10 @@ describe("browser locale detection", () => {
     expect(detectBrowserLocale(["zh-MO"])).toBe("zh-TW");
   });
 
-  test("falls back to simplified Chinese for unsupported languages", () => {
-    expect(detectBrowserLocale(["fr-FR", "ja-JP"])).toBe("zh-CN");
-    expect(detectBrowserLocale([])).toBe("zh-CN");
+  test("falls back to English for unsupported languages", () => {
+    expect(detectBrowserLocale(["fr-FR", "ja-JP"])).toBe("en-US");
+    expect(detectBrowserLocale(["de-DE"])).toBe("en-US");
+    expect(detectBrowserLocale([])).toBe("en-US");
   });
 });
 
@@ -30,8 +31,8 @@ describe("request locale resolution", () => {
     expect(resolveRequestLocale({ acceptLanguage: "zh-Hant-TW,zh;q=0.9" })).toBe("zh-TW");
   });
 
-  test("falls back to simplified Chinese", () => {
-    expect(resolveRequestLocale({})).toBe("zh-CN");
-    expect(resolveRequestLocale({ acceptLanguage: "fr-FR,fr;q=0.9" })).toBe("zh-CN");
+  test("falls back to English", () => {
+    expect(resolveRequestLocale({})).toBe("en-US");
+    expect(resolveRequestLocale({ acceptLanguage: "fr-FR,fr;q=0.9" })).toBe("en-US");
   });
 });

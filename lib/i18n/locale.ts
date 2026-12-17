@@ -18,7 +18,9 @@ export function detectBrowserLocale(browserLocales: readonly string[]): Storefro
     if (normalizedLocale.startsWith("zh")) return "zh-CN";
   }
 
-  return defaultStorefrontLocale;
+  // BigKiss targets US/EU buyers: unsupported languages (e.g. de/fr/es-only
+  // browsers) fall back to English, not Chinese.
+  return "en-US";
 }
 
 export function readCookieValue(cookieHeader: string | null | undefined, name: string) {
@@ -50,7 +52,7 @@ export function resolveRequestLocale(input: { cookie?: string | null; acceptLang
     .split(",")
     .map((part) => part.split(";")[0]?.trim() ?? "")
     .filter(Boolean);
-  return accepted.length > 0 ? detectBrowserLocale(accepted) : defaultStorefrontLocale;
+  return accepted.length > 0 ? detectBrowserLocale(accepted) : "en-US";
 }
 
 export function resolveHeadersLocale(headers: Record<string, string | undefined> | undefined) {
